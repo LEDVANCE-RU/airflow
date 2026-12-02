@@ -8,7 +8,7 @@ from api.national_catalogue.client import NationalCatalogueApiClient
 import db_model.national_catalogue.model as m_nc
 from api.national_catalogue.constants import DT_FORMAT
 import api.national_catalogue.mapping as nc_map
-from constants import TZ_MSK
+from _common.constants import TZ_MSK
 from db_model.db_broker import DbBroker
 
 

@@ -4,7 +4,7 @@ from datetime import datetime
 from airflow import DAG
 from airflow.sdk import task, Variable
 
-from constants import TZ_MSK
+from _common.constants import TZ_MSK
 
 
 with DAG(

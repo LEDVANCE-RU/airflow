@@ -7,7 +7,7 @@ from airflow import DAG
 from airflow.sdk import task, teardown, Variable
 from datetime import datetime
 
-from constants import TZ_MSK
+from _common.constants import TZ_MSK
 from upload_packages_sftp_1c_to_pg.libs.constants import (
     ResultKeys,
     ISSUES_NOTIFICATION_HTML,

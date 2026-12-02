@@ -2,8 +2,8 @@ import logging
 from datetime import datetime
 
 from api.marketprovider.client import MarketProviderApiClient
-from api.marketprovider.mapping import CategoryField, ProductField, ProductAttrName
-from constants import TZ_UTC
+from api.marketprovider.mapping import CategoryField, ProductField, ProductAttrName, DataTypes, FilesField
+from _common.constants import TZ_UTC
 from db_model.db_broker import DbBroker
 from db_model.marketprovider.model import Category, TempProduct
 from sync_marketprovider_data_to_pg.libs.constants import LAST_SYNC_KEY, PRODUCTS_FULL_LIMIT
@@ -84,8 +84,19 @@ def _sync_products_batch(items: list):
                 ip_class=_get_attr_value(p, ProductAttrName.IP_CLASS),
                 lifespan=_get_attr_value(p, ProductAttrName.LIFESPAN),
                 warranty_period=_get_attr_value(p, ProductAttrName.WARRANTY_PERIOD),
+
                 cert_004_num=_get_attr_value(p, ProductAttrName.CERT_004_NUM),
+                cert_004_valid_from=_get_attr_value(p, ProductAttrName.CERT_004_VALID_FROM),
+                cert_004_valid_till=_get_attr_value(p, ProductAttrName.CERT_004_VALID_TILL),
+                cert_004_accreditation_code=_get_attr_value(p, ProductAttrName.CERT_004_ACCREDITATION_CODE),
+                cert_004_certification_authority=_get_attr_value(p, ProductAttrName.CERT_004_CERTIFICATION_AUTHORITY),
+                cert_004=_get_attr_value(p, ProductAttrName.CERT_004, type_=DataTypes.FILES),
+
                 cert_037_num=_get_attr_value(p, ProductAttrName.CERT_037_NUM),
+                cert_037_valid_from=_get_attr_value(p, ProductAttrName.CERT_037_VALID_FROM),
+                cert_037_valid_till=_get_attr_value(p, ProductAttrName.CERT_037_VALID_TILL),
+                cert_037_declaration_authority=_get_attr_value(p, ProductAttrName.CERT_037_DECLARATION_AUTHORITY),
+                cert_037=_get_attr_value(p, ProductAttrName.CERT_037, type_=DataTypes.FILES),
 
                 pce_in_indivisible_pkg=_get_attr_value(p, ProductAttrName.PCE_IN_INDIVISIBLE_PKG),
                 order_multiple_qty=_get_attr_value(p, ProductAttrName.ORDER_MULTIPLE_QTY),
@@ -111,6 +122,13 @@ def _sync_products_batch(items: list):
                 weight=_get_attr_value(p, ProductAttrName.CIRCLE_WEIGHT)
                        or _get_attr_value(p, ProductAttrName.WEIGHT),
 
+                has_filaments=_get_attr_value(p, ProductAttrName.HAS_FILAMENTS),
+
+                presentations=_get_attr_value(p, ProductAttrName.PRESENTATIONS, type_=DataTypes.FILES),
+                leaflets=_get_attr_value(p, ProductAttrName.LEAFLETS, type_=DataTypes.FILES),
+                passports=_get_attr_value(p, ProductAttrName.PASSPORTS, type_=DataTypes.FILES),
+                installation_guides=_get_attr_value(p, ProductAttrName.INSTALLATION_GUIDES, type_=DataTypes.FILES),
+
                 created_at=datetime.fromisoformat(p[ProductField.CREATED_AT]),
                 updated_at=datetime.fromisoformat(p[ProductField.UPDATED_AT]),
                 synced_at=current_sync_dt,
@@ -121,7 +139,7 @@ def _sync_products_batch(items: list):
         db_broker.upsert_marketprovider_products_from_temp_table(conn)
 
 
-def _get_attr_value(item: dict, group_attr_name: tuple):
+def _get_attr_value(item: dict, group_attr_name: tuple, type_: str = None):
     groups = item.get(ProductField.GROUPS, dict())
     group = next(
         (
@@ -133,4 +151,6 @@ def _get_attr_value(item: dict, group_attr_name: tuple):
     )
     attr = next((a for a in group if a.get(ProductField.ATTRIBUTE_NAME) == group_attr_name[1]), dict())
     values = attr.get(ProductField.ATTRIBUTE_VALUES)
+    if type_ == DataTypes.FILES:
+        return {f[FilesField.LABEL]: f[FilesField.URL] for f in values}
     return values[0] if values else None

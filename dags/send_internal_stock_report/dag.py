@@ -6,7 +6,7 @@ from airflow.exceptions import AirflowException
 from airflow.sdk import task, teardown, Variable
 from datetime import datetime
 
-from constants import TZ_MSK
+from _common.constants import TZ_MSK
 from send_internal_stock_report.libs.sender import get_stock_report_df, send_report_by_email
 
 with DAG(

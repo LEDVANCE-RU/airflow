@@ -6,7 +6,7 @@ from airflow.providers.sftp.hooks.sftp import SFTPHook
 from airflow.sdk import task, Variable
 from airflow.utils.trigger_rule import TriggerRule
 
-from constants import TZ_MSK, TZ_UTC
+from _common.constants import TZ_MSK, TZ_UTC
 
 
 def _get_mp_api_token():

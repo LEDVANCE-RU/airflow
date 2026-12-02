@@ -8,7 +8,7 @@ from airflow.providers.samba.hooks.samba import SambaHook
 from airflow.sdk import task, Variable, Connection
 from datetime import datetime
 
-from constants import TZ_MSK
+from _common.constants import TZ_MSK
 from send_desadv_to_lm.libs.constants import PROCESSED_DIR_NAME
 from send_desadv_to_lm.libs.report_reader import ReportReader
 from send_desadv_to_lm.libs.sender import DesadvSender

@@ -9,12 +9,10 @@ import sqlalchemy.engine as sa_engine
 import sqlalchemy.dialects.postgresql as sa_pg
 import sqlalchemy.sql as sa_sql
 
-import db_model.onec_extract.hooks
-
 from sqlalchemy.engine import Connection
 from sqlalchemy.orm import aliased as sa_aliased
 
-from constants import TZ_MSK, TZ_UTC
+from _common.constants import TZ_MSK, TZ_UTC
 from db_model.main import SessionLocal
 import db_model.mapping as q_map
 from db_model.core.model import ZeroedStockHistory, LemanaProOrder, RuntimeState, SkuLastCertificatesPivoted

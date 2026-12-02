@@ -2,7 +2,7 @@ from airflow import DAG
 from airflow.sdk import task
 from datetime import datetime
 
-from constants import TZ_MSK
+from _common.constants import TZ_MSK
 
 with DAG(
     dag_id="upsert_sku_certificates_pivoted",

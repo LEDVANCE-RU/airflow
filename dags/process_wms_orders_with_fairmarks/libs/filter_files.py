@@ -3,7 +3,7 @@ import re
 
 from paramiko.sftp_client import SFTPClient
 
-from constants import TZ_MSK
+from _common.constants import TZ_MSK
 from db_model.db_broker import DbBroker
 from process_wms_orders_with_fairmarks.libs.constants import SFTP_FILENAME_PATTERN
 from process_wms_orders_with_fairmarks.libs.utils import get_last_read_runtime_variable_name

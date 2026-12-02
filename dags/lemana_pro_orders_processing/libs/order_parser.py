@@ -6,7 +6,7 @@ import bs4
 from dataclasses_json import dataclass_json, config
 from marshmallow import fields
 
-from constants import TZ_MSK
+from _common.constants import TZ_MSK
 from lemana_pro_orders_processing.libs.constants import ORDER_NUM_HEADER, ORDER_NUM_PREFIX, DELIVERY_DATE_HEADER, \
     IN_DATE_FORMAT, ARTICLE_PATTERN, PRICE_PATTERN, QTY_PATTERN, TR
 

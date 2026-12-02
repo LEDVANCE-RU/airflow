@@ -7,7 +7,7 @@ from airflow.exceptions import AirflowException
 from airflow.sdk import task, Variable
 from airflow.providers.ssh.hooks.ssh import SSHHook
 
-from constants import TZ_MSK
+from _common.constants import TZ_MSK
 from hooks.webdav import WebDAVHook
 
 

@@ -9,7 +9,7 @@ from airflow.providers.samba.hooks.samba import SambaHook
 from paramiko.sftp_client import SFTPClient
 from smbprotocol.exceptions import SMBOSError
 
-from constants import TZ_MSK
+from _common.constants import TZ_MSK
 from db_model.db_broker import DbBroker
 from process_wms_orders_with_fairmarks.libs.constants import TRG_HEADERS, FAIRMARK_ARTICLE_PATTERN, \
     SMB_FILES_RETENTION_THRESHOLD

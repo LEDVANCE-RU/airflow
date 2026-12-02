@@ -10,7 +10,7 @@ from airflow.sdk import task, teardown, Variable
 from hooks.webdav import WebDAVHook
 from datetime import datetime, timedelta
 
-from constants import TZ_MSK
+from _common.constants import TZ_MSK
 from process_sales_ftp_to_pg.libs.transform import transform_sales_df
 from process_sales_ftp_to_pg.libs.mapping import SalesFieldsMap
 from process_sales_ftp_to_pg.libs.upload import PgSalesHook

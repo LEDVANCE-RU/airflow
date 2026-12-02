@@ -6,7 +6,7 @@ from airflow.providers.samba.hooks.samba import SambaHook
 from airflow.sdk import task
 from datetime import datetime
 
-from constants import TZ_MSK
+from _common.constants import TZ_MSK
 
 from process_wms_orders_with_fairmarks.libs.constants import (
     SFTP_IN_DIRPATH,

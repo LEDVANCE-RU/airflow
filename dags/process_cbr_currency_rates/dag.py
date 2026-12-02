@@ -6,7 +6,7 @@ from airflow import DAG
 from airflow.sdk import task, teardown, Variable
 from datetime import datetime
 
-from constants import TZ_MSK
+from _common.constants import TZ_MSK
 from process_cbr_currency_rates.libs.transform import transform_cbr_rates
 from process_cbr_currency_rates.libs.upload import PgCbrHook
 

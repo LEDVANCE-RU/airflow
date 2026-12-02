@@ -8,7 +8,7 @@ from airflow.exceptions import AirflowException
 from airflow.sdk import task, teardown, Variable
 from datetime import datetime
 
-from constants import TZ_MSK
+from _common.constants import TZ_MSK
 from process_si_1c_to_pg.libs.transform import transform_si_data
 from process_si_1c_to_pg.libs.upload import PgSiHook
 
