@@ -1,6 +1,10 @@
 from enum import StrEnum
 
 
+class DataTypes:
+    FILES = 'FILES'
+
+
 class CategoryField(StrEnum):
     ID = 'id'
     PARENT_ID = 'parentId'
@@ -27,6 +31,11 @@ class ProductField(StrEnum):
     ATTRIBUTE_VALUES = 'values'
 
 
+class FilesField(StrEnum):
+    URL = 'url'
+    LABEL = 'label'
+
+
 class ProductAttrGroupName(StrEnum):
     BASE = 'Базовые характеристики'
     CERT_004 = 'Сертификат ТР 004 020'
@@ -44,6 +53,7 @@ class ProductAttrGroupName(StrEnum):
     LOGISTICS = 'Логистика'
     DIMENSIONS_CIRCLE = 'Габариты изделия (кругл)'
     DIMENSIONS = 'Габариты изделия'
+    FILAMENT = 'Филамент'
 
     MARKETING_FILES = 'Маркетинг [файлы]'
 
@@ -58,8 +68,17 @@ class ProductAttrName:
     EAN_UPC = (ProductAttrGroupName.BASE, 'EAN / UPC')
 
     CERT_004_NUM = (ProductAttrGroupName.CERT_004, 'Номер сертификата ТР 004/020')
+    CERT_004_VALID_FROM = (ProductAttrGroupName.CERT_004, 'Действителен с')
+    CERT_004_VALID_TILL = (ProductAttrGroupName.CERT_004, 'Действителен по')
+    CERT_004_ACCREDITATION_CODE = (ProductAttrGroupName.CERT_004, 'Код аккредитации')
+    CERT_004_CERTIFICATION_AUTHORITY = (ProductAttrGroupName.CERT_004, 'Орган сертификации')
+    CERT_004 = (ProductAttrGroupName.CERT_004, 'Скан сертификата')
 
     CERT_037_NUM = (ProductAttrGroupName.CERT_037, 'Номер декларации 037')
+    CERT_037_VALID_FROM = (ProductAttrGroupName.CERT_037, 'Действителен с')
+    CERT_037_VALID_TILL = (ProductAttrGroupName.CERT_037, 'Действителен по')
+    CERT_037_DECLARATION_AUTHORITY = (ProductAttrGroupName.CERT_037, 'Орган декларации')
+    CERT_037 = (ProductAttrGroupName.CERT_037, 'Скан декларации')
 
     BULB = (ProductAttrGroupName.LAMP_HOUSING, 'Колба')
     HOUSING_MATERIAL = (ProductAttrGroupName.LAMP_HOUSING, 'Материал корпуса')
@@ -118,7 +137,9 @@ class ProductAttrName:
     LENGTH = (ProductAttrGroupName.DIMENSIONS, 'Длина, мм')
     WEIGHT = (ProductAttrGroupName.DIMENSIONS, 'Масса нетто, г')
 
-    PRESENTATION = (ProductAttrGroupName.MARKETING_FILES, 'Презентация')
-    LEAFLET = (ProductAttrGroupName.MARKETING_FILES, 'Листовка')
-    PASSPORTS = (ProductAttrGroupName.MARKETING_FILES, 'Паспорт')
+    HAS_FILAMENTS = (ProductAttrGroupName.FILAMENT, 'Количество диодов филамента более 24')
 
+    PRESENTATIONS = (ProductAttrGroupName.MARKETING_FILES, 'Презентация')
+    LEAFLETS = (ProductAttrGroupName.MARKETING_FILES, 'Листовка')
+    PASSPORTS = (ProductAttrGroupName.MARKETING_FILES, 'Паспорт')
+    INSTALLATION_GUIDES = (ProductAttrGroupName.MARKETING_FILES, 'Инструкция по эксплуатации (UI)')

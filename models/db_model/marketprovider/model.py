@@ -1,5 +1,6 @@
 import sqlalchemy as sa
 from sqlalchemy import Table
+import sqlalchemy.dialects.postgresql as sa_pg
 
 from db_model.constants import MARKETPROVIDER_SCHEMA
 from db_model.main import Base, metadata
@@ -34,7 +35,7 @@ class Category(AbstractBaseModel):
 
 
 class Product(AbstractBaseModel):
-    __tablename__ = "products"
+    __tablename__ = "products_1"
 
     id = sa.Column(sa.Integer, primary_key=True)
     created_at = sa.Column(sa.DateTime(timezone=True))
@@ -60,12 +61,14 @@ class Product(AbstractBaseModel):
     marketing_name = sa.Column(sa.String)
     marketing_series = sa.Column(sa.String)
     series_l4l = sa.Column(sa.String)
+
     bulb = sa.Column(sa.String)
     housing_material = sa.Column(sa.String)
     lamp_type = sa.Column(sa.String)
     lamp_cap = sa.Column(sa.String)
     housing_color = sa.Column(sa.String)
     diffuser_type = sa.Column(sa.String)
+    has_filaments = sa.Column(sa.String)
     mounting_type = sa.Column(sa.String)
     power = sa.Column(sa.Numeric)
     voltage = sa.Column(sa.String)
@@ -74,11 +77,23 @@ class Product(AbstractBaseModel):
     dimmable = sa.Column(sa.String)
     beam_angle = sa.Column(sa.String)
     color_rendering_index = sa.Column(sa.String)
+
     ip_class = sa.Column(sa.String)
     lifespan = sa.Column(sa.Numeric)
     warranty_period = sa.Column(sa.Numeric)
+
     cert_004_num = sa.Column(sa.String)
+    cert_004_valid_from = sa.Column(sa.String)
+    cert_004_valid_till = sa.Column(sa.String)
+    cert_004_accreditation_code = sa.Column(sa.String)
+    cert_004_certification_authority = sa.Column(sa.String)
+    cert_004 = sa.Column(sa_pg.JSONB)
+
     cert_037_num = sa.Column(sa.String)
+    cert_037_valid_from = sa.Column(sa.String)
+    cert_037_valid_till = sa.Column(sa.String)
+    cert_037_declaration_authority = sa.Column(sa.String)
+    cert_037 = sa.Column(sa_pg.JSONB)
 
     pce_in_indivisible_pkg = sa.Column(sa.Numeric)
     order_multiple_qty = sa.Column(sa.Numeric)
@@ -100,6 +115,11 @@ class Product(AbstractBaseModel):
     width = sa.Column(sa.Numeric)
     height = sa.Column(sa.Numeric)
     weight = sa.Column(sa.Numeric)
+
+    presentations = sa.Column(sa_pg.JSONB)
+    leaflets = sa.Column(sa_pg.JSONB)
+    passports = sa.Column(sa_pg.JSONB)
+    installation_guides = sa.Column(sa_pg.JSONB)
 
 
 temp_products_table = Table(
