@@ -35,7 +35,7 @@ class Category(AbstractBaseModel):
 
 
 class Product(AbstractBaseModel):
-    __tablename__ = "products_1"
+    __tablename__ = "products"
 
     id = sa.Column(sa.Integer, primary_key=True)
     created_at = sa.Column(sa.DateTime(timezone=True))
