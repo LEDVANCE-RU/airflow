@@ -82,6 +82,8 @@ def _fill_product_data(data: dict, row: pandas.Series):
         m_nc.Product.name.name: data[nc_map.ProductField.NAME],
         m_nc.Product.status.name: data[nc_map.ProductField.STATUS],
         m_nc.Product.is_signed.name: data[nc_map.ProductField.IS_SIGNED],
+        m_nc.Product.is_set.name: data[nc_map.ProductField.IS_SET],
+        m_nc.Product.is_kit.name: data[nc_map.ProductField.IS_KIT],
         m_nc.Product.created_at.name:
             datetime.strptime(
                 data[nc_map.ProductField.CREATED_AT], DT_FORMAT

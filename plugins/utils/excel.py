@@ -19,26 +19,27 @@ class ExcelPrettifier:
             self.wb.save(self.filepath)
         self.wb.close()
 
-    def merge_cells_by_unique_row_values(self, header_index: int, column_indices: list[int]):
-        start_row = header_index + 1
+    def merge_cells_by_unique_row_values(self, start_row: int, column_indices: list[int], end_row: int = None):
+        start_row = start_row
+        end_row = end_row or self.ws.max_row + 1
         current_row_values = None
         merge_start = start_row
 
-        for row in range(start_row, self.ws.max_row + 2):
+        for row in range(start_row, end_row + 1):
             row_values = tuple(self.ws.cell(row=row, column=col_idx).value for col_idx in column_indices)
-            if current_row_values and current_row_values != row_values:
-                if merge_start < row - 1:
+            if current_row_values and current_row_values == row_values:
+                if merge_start < row:
                     for col_idx in column_indices:
                         self.ws.merge_cells(
                             start_row=merge_start, start_column=col_idx,
-                            end_row=row - 1, end_column=col_idx
+                            end_row=row, end_column=col_idx
                         )
                 merge_start = row
             current_row_values = row_values
 
 
     def apply_style(self,
-                    ranges: list[(int, int, int, int)] = None,
+                    ranges: list[tuple[int, int, int, int]] = None,
                     border_style: Border = None,
                     alignment: Alignment = None,
                     font: Font = None):

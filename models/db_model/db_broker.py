@@ -18,7 +18,7 @@ import db_model.mapping as q_map
 from db_model.core.model import ZeroedStockHistory, LemanaProOrder, RuntimeState, SkuLastCertificatesPivoted
 from db_model.marketprovider.model import Category, Product, TempProduct
 from db_model.onec_extract.constants import WarehouseUUID, IcLifecycleStatus, NomenclatureCertificateStatusUUID, \
-    NomenclatureCertificateType
+    NomenclatureCertificateType, NomenclatureKindUUID
 from db_model.onec_extract.model import Nomenclature, Ic, Packages, FutureArrivalsStock, StockHistory, Partner, \
     NomenclatureCertificate, NomenclatureCertificateOperationScope
 import db_model.national_catalogue.model as m_nc
@@ -688,3 +688,59 @@ class DbBroker(metaclass=AutoRollbackMeta):
         result = self.session.execute(upsert_stmt)
         logging.info('Updated/inserted rows: %s', result.rowcount)
         self.session.commit()
+
+
+    def get_su_md_1c_vs_natcat(self, return_stmt=False):
+        nc_cert_sep = ':::'
+        fmap = q_map.QueryCompareSuMd1CvsNatCatMap
+        subq_0 = (
+            sa.select(
+                Nomenclature.uuid,
+                Nomenclature.article,
+                Nomenclature.tnved,
+                Nomenclature.okpd2
+            ).where(Nomenclature.nomenclature_kind_uuid == NomenclatureKindUUID.REP)
+            .subquery()
+        )
+        subq_1 = (
+            sa.select(
+                subq_0.corresponding_column(Nomenclature.article).label(fmap.SU),
+                subq_0.corresponding_column(Nomenclature.tnved).label(fmap.ONEC_TNVED),
+                m_nc.Product.tnved.label(fmap.NC_TNVED),
+                subq_0.corresponding_column(Nomenclature.okpd2).label(fmap.ONEC_OKPD2),
+                m_nc.Product.okpd2.label(fmap.NC_OKPD2),
+                SkuLastCertificatesPivoted.conf_cert_num.label(fmap.ONEC_CONF_CERT_NUM),
+                sa.func.split_part(m_nc.Product.conf_cert, nc_cert_sep, 1).label(fmap.NC_CONF_CERT_NUM),
+                SkuLastCertificatesPivoted.conf_decl_cert_num.label(fmap.ONEC_CONF_DECL_CERT_NUM),
+                sa.func.split_part(m_nc.Product.conf_decl_cert, nc_cert_sep, 1).label(fmap.NC_CONF_DECL_CERT_NUM),
+            ).outerjoin(
+                SkuLastCertificatesPivoted,
+                SkuLastCertificatesPivoted.sku_uuid == subq_0.corresponding_column(Nomenclature.uuid)
+            ).join(
+                m_nc.Product,
+                m_nc.Product.gtin == subq_0.corresponding_column(Nomenclature.article)
+            ).subquery()
+        )
+
+        subq_2 = (
+            sa.select(
+                *subq_1.c,
+                sa_pg.array([
+                    sa.func.coalesce(
+                        sa.or_(
+                            subq_1.c[c1] == subq_1.c[c2],
+                            sa.and_(
+                                subq_1.c[c1].is_(None),
+                                subq_1.c[c2].is_(None)
+                            )
+                        ), False
+                    )
+                    for c1, c2 in fmap.get_comparison_groups()
+                ]).label(fmap.DIFF_MAP)
+            ).subquery()
+        )
+        stmt = sa.select(
+            *subq_2.c
+        ).filter(sa.literal(False) == sa.any_(subq_2.c[fmap.DIFF_MAP]))
+
+        return stmt if return_stmt else self.session.execute(stmt).all()

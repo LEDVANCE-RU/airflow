@@ -21,7 +21,7 @@ class Nomenclature(AbstractBaseModel, DeletionMarkMixin):
     __tablename__ = "Nomenklatura"
 
     uuid = sa.Column(UUID(as_uuid=True), name='SsylkaGuid', default=uuid.uuid4, primary_key=True)
-    nomenclature_type_uuid = sa.Column(UUID(as_uuid=True), name='TipNomenklaturyGuid')
+    nomenclature_kind_uuid = sa.Column(UUID(as_uuid=True), name='VidNomenklaturyGuid')
     code = sa.Column(sa.String, name='Kod')
     article = sa.Column(sa.String, name='Artikul')
     name = sa.Column(sa.String, name='Naimenovanie')

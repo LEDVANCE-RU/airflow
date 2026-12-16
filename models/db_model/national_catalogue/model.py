@@ -37,6 +37,8 @@ class Product(AbstractBaseModel):
     status = sa.Column(sa.String)
     is_signed = sa.Column(sa.Boolean)
     variable_characteristics = sa.Column(sa.String)
+    is_set = sa.Column(sa.Boolean)
+    is_kit = sa.Column(sa.Boolean)
     created_at = sa.Column(sa.DateTime(timezone=True))
     updated_at = sa.Column(sa.DateTime(timezone=True))
     synced_at = sa.Column(sa.DateTime(timezone=True))

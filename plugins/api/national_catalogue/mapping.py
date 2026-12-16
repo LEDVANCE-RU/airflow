@@ -21,6 +21,8 @@ class ProductField(StrEnum):
     CREATED_AT = 'create_date'
     UPDATED_AT = 'update_date'
     IDENTITY = 'identified_by'
+    IS_SET = 'is_set'
+    IS_KIT = 'is_kit'
     ATTRS = 'good_attrs'
 
 

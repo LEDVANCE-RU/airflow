@@ -63,3 +63,25 @@ class QuerySKUCommodityCertificatesPivotedMap(StrEnum):
     CONF_DECL_CERT_NUM = 'conf_decl_cert_num'
     CONF_DECL_CERT_ACTIVE_FROM = 'conf_decl_cert_active_from'
     CONF_DECL_CERT_ACTIVE_TILL = 'conf_decl_cert_active_till'
+
+
+class QueryCompareSuMd1CvsNatCatMap(StrEnum):
+    SU = 'su'
+    ONEC_TNVED = '1c_tnved'
+    ONEC_OKPD2 = '1c_okpd2'
+    ONEC_CONF_CERT_NUM = '1c_conf_cert_num'
+    ONEC_CONF_DECL_CERT_NUM = '1c_conf_decl_cert_num'
+    NC_TNVED = 'nc_tnved'
+    NC_OKPD2 = 'nc_okpd2'
+    NC_CONF_CERT_NUM = 'nc_conf_cert_num'
+    NC_CONF_DECL_CERT_NUM = 'nc_conf_decl_cert_num'
+    DIFF_MAP = 'diff_map'
+
+    @classmethod
+    def get_comparison_groups(cls):
+        return [
+            (cls.ONEC_TNVED, cls.NC_TNVED),
+            (cls.ONEC_OKPD2, cls.NC_OKPD2),
+            (cls.ONEC_CONF_CERT_NUM, cls.NC_CONF_CERT_NUM),
+            (cls.ONEC_CONF_DECL_CERT_NUM, cls.NC_CONF_DECL_CERT_NUM),
+        ]
