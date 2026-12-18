@@ -36,6 +36,7 @@ class ZeroedStockHistory(AbstractBaseModel):
     ic = sa.Column(sa.String)
     yet_to_arrive_qty = sa.Column(sa.Numeric)
     receipt_in_progress_qty = sa.Column(sa.Numeric)
+    not_yet_in_orders_qty = sa.Column(sa.Numeric)
 
     __table_args__ = (
         sa.UniqueConstraint(last_seen_at, nomenclature_uuid, ic_uuid,

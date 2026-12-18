@@ -50,3 +50,7 @@ class IcLifecycleStatus(StrEnum):
     @classmethod
     def inactive_statuses(cls):
         return [cls.ARC]
+
+
+class ArrivalDocumentType(StrEnum):
+    RECEIPT_OF_GOODS_AND_SERVICES = 'Документ.ПриобретениеТоваровУслуг'

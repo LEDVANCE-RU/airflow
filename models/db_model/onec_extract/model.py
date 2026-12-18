@@ -87,9 +87,11 @@ class FutureArrivalsStock(AbstractBaseModel):
     document_date = sa.Column(sa.DateTime, name='DokumentPostupleniyaData', primary_key=True)
     document_num = sa.Column(sa.String, name='DokumentPostupleniyaNomer', primary_key=True)
     document = sa.Column(sa.String, name='DokumentPostupleniya')
+    document_type = sa.Column(sa.String, name='DokumentPostupleniyaTip')
     warehouse_uuid = sa.Column(NullableUUID(as_uuid=True), name='SkladGuid')
     receipt_in_progress_qty = sa.Column(sa.Numeric, name='PrinimaetsyaOstatok')
     yet_to_arrive_qty = sa.Column(sa.Numeric, name='KOformleniyuNakladnykhPoRasporyazheniyuOstatok')
+    not_yet_in_orders_qty = sa.Column(sa.Numeric, name='KOformleniyuOrderovOstatok')
 
 
 class StockHistory(AbstractBaseModel):

@@ -18,7 +18,7 @@ import db_model.mapping as q_map
 from db_model.core.model import ZeroedStockHistory, LemanaProOrder, RuntimeState, SkuLastCertificatesPivoted
 from db_model.marketprovider.model import Category, Product, TempProduct
 from db_model.onec_extract.constants import WarehouseUUID, IcLifecycleStatus, NomenclatureCertificateStatusUUID, \
-    NomenclatureCertificateType, NomenclatureKindUUID
+    NomenclatureCertificateType, NomenclatureKindUUID, ArrivalDocumentType
 from db_model.onec_extract.model import Nomenclature, Ic, Packages, FutureArrivalsStock, StockHistory, Partner, \
     NomenclatureCertificate, NomenclatureCertificateOperationScope
 import db_model.national_catalogue.model as m_nc
@@ -249,7 +249,16 @@ class DbBroker(metaclass=AutoRollbackMeta):
                 sa.func.coalesce(
                     sa.func.sum(FutureArrivalsStock.receipt_in_progress_qty),
                     0.0
-                ).label(FutureArrivalsStock.receipt_in_progress_qty.key)
+                ).label(FutureArrivalsStock.receipt_in_progress_qty.key),
+                sa.func.sum(
+                    sa.case(
+                        (
+                            FutureArrivalsStock.document_type == ArrivalDocumentType.RECEIPT_OF_GOODS_AND_SERVICES,
+                            FutureArrivalsStock.not_yet_in_orders_qty,
+                        ),
+                        else_=0.0
+                    )
+                ).label(FutureArrivalsStock.not_yet_in_orders_qty.key),
             ).join(
                 Nomenclature,
                 Nomenclature.uuid == cte_zeroed_stock.c.nomenclature_uuid,
@@ -290,7 +299,8 @@ class DbBroker(metaclass=AutoRollbackMeta):
                  ZeroedStockHistory.ic_uuid.name,
                  ZeroedStockHistory.ic.name,
                  ZeroedStockHistory.yet_to_arrive_qty.name,
-                 ZeroedStockHistory.receipt_in_progress_qty.name],
+                 ZeroedStockHistory.receipt_in_progress_qty.name,
+                 ZeroedStockHistory.not_yet_in_orders_qty.name],
                 zeroed_stock_stmt
             ).on_conflict_do_nothing(
                 constraint=ZeroedStockHistory.UQ_CONSTR_NAME
@@ -311,7 +321,8 @@ class DbBroker(metaclass=AutoRollbackMeta):
                     True if with_expected_arrivals else
                         sa.and_(
                             ZeroedStockHistory.receipt_in_progress_qty == 0,
-                            ZeroedStockHistory.yet_to_arrive_qty == 0
+                            ZeroedStockHistory.yet_to_arrive_qty == 0,
+                            ZeroedStockHistory.not_yet_in_orders_qty == 0
                         )
                 )
             )
